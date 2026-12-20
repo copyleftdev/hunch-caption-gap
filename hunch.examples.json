@@ -1,0 +1,278 @@
+[
+  {
+    "name": "condition",
+    "record": {
+      "request": {
+        "model": "fixture-1",
+        "inputs": {
+          "spoken": "text",
+          "onscreen": "text"
+        },
+        "evidence": {
+          "spoken": "Leave only after the bell.",
+          "onscreen": "Leave."
+        },
+        "questions": [
+          {
+            "id": "coverage",
+            "kind": "choice",
+            "uses": [
+              "spoken",
+              "onscreen"
+            ],
+            "instructions": "Does the onscreen text omit a material part of the spoken line? Allow paraphrase. Use __review__ when unsure.",
+            "options": [
+              [
+                "missing",
+                "Meaning is lost"
+              ],
+              [
+                "complete",
+                "Meaning is preserved"
+              ],
+              [
+                "__review__",
+                "Insufficient context"
+              ]
+            ]
+          }
+        ]
+      },
+      "answers": {
+        "coverage": {
+          "choice": "missing",
+          "confidence": 0.98,
+          "distribution": [
+            [
+              "missing",
+              0.96
+            ],
+            [
+              "complete",
+              0.02
+            ],
+            [
+              "__review__",
+              0.02
+            ]
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "spoken": "Leave only after the bell.",
+      "onscreen": "Leave."
+    },
+    "expected": [
+      "review",
+      0
+    ]
+  },
+  {
+    "name": "unclear",
+    "record": {
+      "request": {
+        "model": "fixture-1",
+        "inputs": {
+          "spoken": "text",
+          "onscreen": "text"
+        },
+        "evidence": {
+          "spoken": "[inaudible] after seven.",
+          "onscreen": "After seven."
+        },
+        "questions": [
+          {
+            "id": "coverage",
+            "kind": "choice",
+            "uses": [
+              "spoken",
+              "onscreen"
+            ],
+            "instructions": "Does the onscreen text omit a material part of the spoken line? Allow paraphrase. Use __review__ when unsure.",
+            "options": [
+              [
+                "missing",
+                "Meaning is lost"
+              ],
+              [
+                "complete",
+                "Meaning is preserved"
+              ],
+              [
+                "__review__",
+                "Insufficient context"
+              ]
+            ]
+          }
+        ]
+      },
+      "answers": {
+        "coverage": {
+          "choice": "__review__",
+          "confidence": 0.96,
+          "distribution": [
+            [
+              "missing",
+              0.02
+            ],
+            [
+              "complete",
+              0.02
+            ],
+            [
+              "__review__",
+              0.96
+            ]
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "spoken": "[inaudible] after seven.",
+      "onscreen": "After seven."
+    },
+    "expected": [
+      "review",
+      1
+    ]
+  },
+  {
+    "name": "borderline",
+    "record": {
+      "request": {
+        "model": "fixture-1",
+        "inputs": {
+          "spoken": "text",
+          "onscreen": "text"
+        },
+        "evidence": {
+          "spoken": "Turn the small dial.",
+          "onscreen": "Turn the dial."
+        },
+        "questions": [
+          {
+            "id": "coverage",
+            "kind": "choice",
+            "uses": [
+              "spoken",
+              "onscreen"
+            ],
+            "instructions": "Does the onscreen text omit a material part of the spoken line? Allow paraphrase. Use __review__ when unsure.",
+            "options": [
+              [
+                "missing",
+                "Meaning is lost"
+              ],
+              [
+                "complete",
+                "Meaning is preserved"
+              ],
+              [
+                "__review__",
+                "Insufficient context"
+              ]
+            ]
+          }
+        ]
+      },
+      "answers": {
+        "coverage": {
+          "choice": "complete",
+          "confidence": 0.89,
+          "distribution": [
+            [
+              "missing",
+              0.02
+            ],
+            [
+              "complete",
+              0.96
+            ],
+            [
+              "__review__",
+              0.02
+            ]
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "spoken": "Turn the small dial.",
+      "onscreen": "Turn the dial."
+    },
+    "expected": [
+      "review",
+      2
+    ]
+  },
+  {
+    "name": "paraphrase",
+    "record": {
+      "request": {
+        "model": "fixture-1",
+        "inputs": {
+          "spoken": "text",
+          "onscreen": "text"
+        },
+        "evidence": {
+          "spoken": "Do not enter.",
+          "onscreen": "Keep out."
+        },
+        "questions": [
+          {
+            "id": "coverage",
+            "kind": "choice",
+            "uses": [
+              "spoken",
+              "onscreen"
+            ],
+            "instructions": "Does the onscreen text omit a material part of the spoken line? Allow paraphrase. Use __review__ when unsure.",
+            "options": [
+              [
+                "missing",
+                "Meaning is lost"
+              ],
+              [
+                "complete",
+                "Meaning is preserved"
+              ],
+              [
+                "__review__",
+                "Insufficient context"
+              ]
+            ]
+          }
+        ]
+      },
+      "answers": {
+        "coverage": {
+          "choice": "complete",
+          "confidence": 0.9,
+          "distribution": [
+            [
+              "missing",
+              0.02
+            ],
+            [
+              "complete",
+              0.96
+            ],
+            [
+              "__review__",
+              0.02
+            ]
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "spoken": "Do not enter.",
+      "onscreen": "Keep out."
+    },
+    "expected": [
+      "pass",
+      3
+    ]
+  }
+]

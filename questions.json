@@ -1,0 +1,25 @@
+[
+  {
+    "id": "coverage",
+    "kind": "choice",
+    "uses": [
+      "spoken",
+      "onscreen"
+    ],
+    "instructions": "Does the onscreen text omit a material part of the spoken line? Allow paraphrase. Use __review__ when unsure.",
+    "options": [
+      [
+        "missing",
+        "Meaning is lost"
+      ],
+      [
+        "complete",
+        "Meaning is preserved"
+      ],
+      [
+        "__review__",
+        "Insufficient context"
+      ]
+    ]
+  }
+]
