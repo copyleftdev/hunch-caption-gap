@@ -11,9 +11,9 @@
     "spoken",
     "lines",
     "subtitles",
-    "captions",
+    "check",
     "completeness",
-    "transcript"
+    "accuracy"
   ],
   "examples": 4,
   "demo": "7a95120578d24d5a4940355c1d18d1bf751d0f25bb66f4ddeb5bf695bcb0e811"
